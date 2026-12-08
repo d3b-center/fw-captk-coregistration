@@ -46,6 +46,13 @@ else
 
 fi
 
+## The output name must be a plain file name inside output/
+output_fn="$(echo -e "${output_fn}" | tr -d '[:space:]')"
+if [[ -z $output_fn || $output_fn == */* || $output_fn == . || $output_fn == .. ]]; then
+  echo "$CONTAINER  Invalid output_file_name: must be a plain file name without '/' and not empty, '.' or '..'."
+  exit 1
+fi
+
 ## Find the input files
 moving_im_file=$(find $moving_im_DIR/* -maxdepth 0 -type f -name "*.nii*")
 fixed_im_file=$(find $fixed_im_DIR/* -maxdepth 0 -type f -name "*.nii*")
